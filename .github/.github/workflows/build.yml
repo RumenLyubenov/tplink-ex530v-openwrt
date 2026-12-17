@@ -1,0 +1,78 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android \
+            /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/.ghcup \
+            /usr/lib/jvm || true
+          sudo docker image prune --all --force || true
+          df -h /
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang flex bison g++ gawk \
+            gcc-multilib g++-multilib gettext git libncurses-dev libssl-dev \
+            python3-setuptools python3-dev python3-pyelftools rsync swig unzip \
+            zlib1g-dev file wget zstd fakeroot
+
+      - name: Clone and patch OpenWrt
+        run: |
+          SRC_HOST="sirherobrine23.com.br"
+          git clone --branch airoha "https://${SRC_HOST}/airoha/openwrt" openwrt
+          cd openwrt
+          git checkout eca3d0b3356211ef708a750c8514352d37424340
+          cp -a ../target/linux/airoha/dts/en7523-tplink_ex530v_v1.dts target/linux/airoha/dts/
+          git apply ../openwrt/airoha-ex530v.diff
+          git apply ../openwrt/our-additions.diff
+          cp -a ../files .
+          cp ../openwrt/diffconfig .config
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+          make defconfig
+
+      - name: Build OpenWrt and all kmods
+        run: |
+          cd openwrt
+          make -j"$(nproc)" download
+          make -j"$(nproc)" FAKEROOT=/usr/bin/fakeroot-sysv
+
+      - name: Collect images and kmods
+        run: |
+          mkdir -p out
+          cp openwrt/bin/targets/airoha/en7523/*ex530v* out/ 2>/dev/null || cp openwrt/bin/targets/airoha/en7523/*.bin out/
+          cp openwrt/bin/targets/airoha/en7523/*.squashfs out/ 2>/dev/null || true
+          cp openwrt/bin/targets/airoha/en7523/sha256sums out/ 2>/dev/null || true
+          cp openwrt/bin/targets/airoha/en7523/*.manifest out/ 2>/dev/null || true
+          tar -czf out/kmods-tplink_ex530v.tar.gz -C openwrt/bin/targets/airoha/en7523 packages/ 2>/dev/null || true
+          ls -lh out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openwrt-tplink_ex530v
+          path: out/
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
