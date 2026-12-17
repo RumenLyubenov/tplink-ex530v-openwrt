@@ -38,8 +38,8 @@ jobs:
       - name: Clone and patch OpenWrt
         run: |
           SRC_HOST="sirherobrine23.com.br"
-          git clone --branch airoha "https://${SRC_HOST}/airoha/openwrt" openwrt
-          cd openwrt
+          git clone --branch airoha "https://${SRC_HOST}/airoha/openwrt" src
+          cd src
           git checkout eca3d0b3356211ef708a750c8514352d37424340
           cp -a ../target/linux/airoha/dts/en7523-tplink_ex530v_v1.dts target/linux/airoha/dts/
           git apply ../openwrt/airoha-ex530v.diff
@@ -52,18 +52,18 @@ jobs:
 
       - name: Build OpenWrt and all kmods
         run: |
-          cd openwrt
+          cd src
           make -j"$(nproc)" download
           make -j"$(nproc)" FAKEROOT=/usr/bin/fakeroot-sysv
 
       - name: Collect images and kmods
         run: |
           mkdir -p out
-          cp openwrt/bin/targets/airoha/en7523/*ex530v* out/ 2>/dev/null || cp openwrt/bin/targets/airoha/en7523/*.bin out/
-          cp openwrt/bin/targets/airoha/en7523/*.squashfs out/ 2>/dev/null || true
-          cp openwrt/bin/targets/airoha/en7523/sha256sums out/ 2>/dev/null || true
-          cp openwrt/bin/targets/airoha/en7523/*.manifest out/ 2>/dev/null || true
-          tar -czf out/kmods-tplink_ex530v.tar.gz -C openwrt/bin/targets/airoha/en7523 packages/ 2>/dev/null || true
+          cp src/bin/targets/airoha/en7523/*ex530v* out/ 2>/dev/null || cp src/bin/targets/airoha/en7523/*.bin out/
+          cp src/bin/targets/airoha/en7523/*.squashfs out/ 2>/dev/null || true
+          cp src/bin/targets/airoha/en7523/sha256sums out/ 2>/dev/null || true
+          cp src/bin/targets/airoha/en7523/*.manifest out/ 2>/dev/null || true
+          tar -czf out/kmods-tplink_ex530v.tar.gz -C src/bin/targets/airoha/en7523 packages/ 2>/dev/null || true
           ls -lh out
 
       - uses: actions/upload-artifact@v4
