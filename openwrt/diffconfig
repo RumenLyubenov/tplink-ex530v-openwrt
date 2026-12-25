@@ -1,5 +1,24 @@
-# Turkce LuCI Arayuzu
+CONFIG_TARGET_airoha=y
+CONFIG_TARGET_airoha_en7523=y
+CONFIG_TARGET_airoha_en7523_DEVICE_tplink_ex530v-v1=y
+CONFIG_DEVEL=y
+CONFIG_TARGET_PER_DEVICE_ROOTFS=y
+
+# Cekirdek NVMEM / Wi-Fi Kalibrasyon ve Offload Destegi (SART)
+CONFIG_NVMEM=y
+CONFIG_NVMEM_SYSFS=y
+CONFIG_NVMEM_LAYOUT_FIXED=y
+CONFIG_MTD_NVMEM=y
+CONFIG_PACKAGE_bridger=y
+CONFIG_PACKAGE_kmod-mt7915e=y
+CONFIG_PACKAGE_kmod-mt7916-firmware=y
+
+# Tam Wi-Fi (wpad-openssl + WDS) + Turkce LuCI
+# CONFIG_PACKAGE_wpad-basic-mbedtls is not set
+# CONFIG_PACKAGE_wpad-mbedtls is not set
+CONFIG_PACKAGE_wpad-openssl=y
 CONFIG_LUCI_LANG_tr=y
+CONFIG_PACKAGE_luci=y
 CONFIG_PACKAGE_luci-ssl-openssl=y
 CONFIG_PACKAGE_luci-i18n-base-tr=y
 CONFIG_PACKAGE_luci-i18n-firewall-tr=y
