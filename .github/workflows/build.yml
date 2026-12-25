@@ -65,7 +65,8 @@ jobs:
           sed -i '/hostapd-mbedtls/d' .config
           sed -i '/wpa-supplicant-mbedtls/d' .config
           echo '# CONFIG_PACKAGE_wpad-basic-mbedtls is not set' >> .config
-          echo 'CONFIG_PACKAGE_wpad-mbedtls=y' >> .config
+          echo '# CONFIG_PACKAGE_wpad-mbedtls is not set' >> .config
+          echo 'CONFIG_PACKAGE_wpad-openssl=y' >> .config
 
           make defconfig
           grep "CONFIG_TARGET_airoha_en7523" .config
