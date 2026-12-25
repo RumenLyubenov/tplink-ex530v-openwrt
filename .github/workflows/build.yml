@@ -51,25 +51,25 @@ jobs:
           cp -a ../target/linux/airoha/dts/en7523-tplink_ex530v_v1.dts target/linux/airoha/dts/
           git apply ../openwrt/airoha-ex530v.diff
           git apply ../openwrt/our-additions.diff
-          cp -a ../files .
-          cp ../openwrt/diffconfig .config
           ./scripts/feeds update -a
           ./scripts/feeds install -a
+          cp -a ../files .
+          cp ../openwrt/diffconfig .config
+          sed -i '/wpad/d' .config
+          echo '# CONFIG_PACKAGE_wpad-basic-mbedtls is not set' >> .config
+          echo 'CONFIG_PACKAGE_wpad-mbedtls=y' >> .config
           make defconfig
 
       - name: Build OpenWrt and all kmods
         run: |
           cd src
           make -j"$(nproc)" download
-          make -j"$(nproc)" FAKEROOT=/usr/bin/fakeroot-sysv
+          make -j"$(nproc)" FAKEROOT=/usr/bin/fakeroot-sysv || make -j1 V=s FAKEROOT=/usr/bin/fakeroot-sysv
 
       - name: Collect images and kmods
         run: |
           mkdir -p out
-          cp src/bin/targets/airoha/en7523/*ex530v* out/ 2>/dev/null || cp src/bin/targets/airoha/en7523/*.bin out/
-          cp src/bin/targets/airoha/en7523/*.squashfs out/ 2>/dev/null || true
-          cp src/bin/targets/airoha/en7523/sha256sums out/ 2>/dev/null || true
-          cp src/bin/targets/airoha/en7523/*.manifest out/ 2>/dev/null || true
+          find src/bin/targets/ -type f \( -name "*ex530v*" -o -name "*.bin" -o -name "*.itb" -o -name "*.squashfs" -o -name "*.manifest" -o -name "sha256sums" \) -exec cp {} out/ \;
           tar -czf out/kmods-tplink_ex530v.tar.gz -C src/bin/targets/airoha/en7523 packages/ 2>/dev/null || true
           ls -lh out
 
