@@ -51,6 +51,7 @@ jobs:
           cp -a ../target/linux/airoha/dts/en7523-tplink_ex530v_v1.dts target/linux/airoha/dts/
           git apply ../openwrt/airoha-ex530v.diff
           git apply ../openwrt/our-additions.diff
+          sed -i 's/hostapd-mbedtls wpa-supplicant-mbedtls/wpad-openssl/g' target/linux/airoha/image/en7523.mk
           ./scripts/feeds update -a
           ./scripts/feeds install -a
           cp -a ../files .
@@ -62,14 +63,18 @@ jobs:
           echo 'CONFIG_TARGET_airoha_en7523_DEVICE_tplink_ex530v-v1=y' >> .config
 
           sed -i '/wpad/d' .config
-          sed -i '/hostapd-mbedtls/d' .config
-          sed -i '/wpa-supplicant-mbedtls/d' .config
+          sed -i '/hostapd/d' .config
+          sed -i '/wpa-supplicant/d' .config
+          echo '# CONFIG_PACKAGE_hostapd-mbedtls is not set' >> .config
+          echo '# CONFIG_PACKAGE_hostapd-openssl is not set' >> .config
+          echo '# CONFIG_PACKAGE_hostapd-basic-mbedtls is not set' >> .config
+          echo '# CONFIG_PACKAGE_wpa-supplicant-mbedtls is not set' >> .config
           echo '# CONFIG_PACKAGE_wpad-basic-mbedtls is not set' >> .config
           echo '# CONFIG_PACKAGE_wpad-mbedtls is not set' >> .config
           echo 'CONFIG_PACKAGE_wpad-openssl=y' >> .config
 
           make defconfig
-          grep "CONFIG_TARGET_airoha_en7523" .config
+          grep -E "CONFIG_TARGET_airoha_en7523|wpad|hostapd" .config
 
       - name: Build OpenWrt and all kmods
         run: |
