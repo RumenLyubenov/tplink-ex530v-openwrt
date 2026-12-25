@@ -55,10 +55,20 @@ jobs:
           ./scripts/feeds install -a
           cp -a ../files .
           cp ../openwrt/diffconfig .config
+
+          sed -i '/CONFIG_TARGET_/d' .config
+          echo 'CONFIG_TARGET_airoha=y' >> .config
+          echo 'CONFIG_TARGET_airoha_en7523=y' >> .config
+          echo 'CONFIG_TARGET_airoha_en7523_DEVICE_tplink_ex530v-v1=y' >> .config
+
           sed -i '/wpad/d' .config
+          sed -i '/hostapd-mbedtls/d' .config
+          sed -i '/wpa-supplicant-mbedtls/d' .config
           echo '# CONFIG_PACKAGE_wpad-basic-mbedtls is not set' >> .config
           echo 'CONFIG_PACKAGE_wpad-mbedtls=y' >> .config
+
           make defconfig
+          grep "CONFIG_TARGET_airoha_en7523" .config
 
       - name: Build OpenWrt and all kmods
         run: |
@@ -69,8 +79,8 @@ jobs:
       - name: Collect images and kmods
         run: |
           mkdir -p out
-          find src/bin/targets/ -type f \( -name "*ex530v*" -o -name "*.bin" -o -name "*.itb" -o -name "*.squashfs" -o -name "*.manifest" -o -name "sha256sums" \) -exec cp {} out/ \;
-          tar -czf out/kmods-tplink_ex530v.tar.gz -C src/bin/targets/airoha/en7523 packages/ 2>/dev/null || true
+          cp -v src/bin/targets/airoha/en7523/* out/ || true
+          tar -czf out/kmods-tplink_ex530v.tar.gz -C src/bin/targets/airoha/en7523 packages/
           ls -lh out
 
       - uses: actions/upload-artifact@v4
