@@ -19,14 +19,14 @@ CONFIG_PACKAGE_kmod-mt76-connac=y
 CONFIG_PACKAGE_kmod-mt7915e=y
 CONFIG_PACKAGE_kmod-mt7916-firmware=y
 
-# --- Tam Wi-Fi (wpad-openssl + WDS + 802.11r) ---
+# --- Tam Wi-Fi (wpad-openssl + WDS + 802.11r + Mesh/WPA3) ---
 # CONFIG_PACKAGE_hostapd-mbedtls is not set
 # CONFIG_PACKAGE_wpa-supplicant-mbedtls is not set
 # CONFIG_PACKAGE_wpad-basic-mbedtls is not set
 # CONFIG_PACKAGE_wpad-mbedtls is not set
 CONFIG_PACKAGE_wpad-openssl=y
 
-# --- Turkce LuCI Arayuzu ---
+# --- Tam Turkce LuCI Arayuzu ve HTTPS ---
 CONFIG_LUCI_LANG_tr=y
 CONFIG_PACKAGE_luci=y
 CONFIG_PACKAGE_luci-ssl-openssl=y
@@ -39,7 +39,7 @@ CONFIG_PACKAGE_luci-app-commands=y
 CONFIG_PACKAGE_luci-i18n-commands-tr=y
 CONFIG_PACKAGE_ttyd=y
 
-# --- Sistem, HTTPS, mDNS ve Ag Araclari ---
+# --- Sistem, HTTPS, mDNS, Tanilama ve Zapret Onkosullari ---
 CONFIG_PACKAGE_avahi-dbus-daemon=y
 CONFIG_PACKAGE_avahi-daemon-service-http=y
 CONFIG_PACKAGE_avahi-daemon-service-ssh=y
@@ -51,38 +51,58 @@ CONFIG_PACKAGE_wget-ssl=y
 CONFIG_PACKAGE_openssh-sftp-server=y
 CONFIG_PACKAGE_htop=y
 CONFIG_PACKAGE_nano=y
+CONFIG_PACKAGE_screen=y
+CONFIG_PACKAGE_tmux=y
 CONFIG_PACKAGE_tcpdump=y
 CONFIG_PACKAGE_ethtool=y
 CONFIG_PACKAGE_tc-full=y
 CONFIG_PACKAGE_ip-full=y
 CONFIG_PACKAGE_iperf3=y
+CONFIG_PACKAGE_mtr-nojson=y
 CONFIG_PACKAGE_arp-scan=y
 CONFIG_PACKAGE_bind-dig=y
 CONFIG_PACKAGE_uboot-envtools=y
 CONFIG_PACKAGE_kmod-nft-queue=y
 CONFIG_PACKAGE_kmod-nfnetlink-queue=y
+CONFIG_PACKAGE_kmod-nf-conntrack-netlink=y
 CONFIG_PACKAGE_libnetfilter-queue1=y
 
-# --- EX520v'den Tasinan Ana Router Paketleri (SQM, DDNS, DoH, Adblock, WireGuard) ---
+# --- SQM (CAKE), DDNS, DoH, Adblock, WireGuard, OpenVPN, Relayd (Turkce) ---
 CONFIG_PACKAGE_luci-app-sqm=y
 CONFIG_PACKAGE_luci-i18n-sqm-tr=y
 CONFIG_PACKAGE_sqm-scripts=y
 CONFIG_PACKAGE_kmod-sched-cake=y
+CONFIG_PACKAGE_kmod-sched-act-vlan=y
+CONFIG_PACKAGE_kmod-sched-bpf=y
+CONFIG_PACKAGE_kmod-sched-flower=y
+CONFIG_PACKAGE_kmod-ifb=y
+
 CONFIG_PACKAGE_luci-app-ddns=y
 CONFIG_PACKAGE_luci-i18n-ddns-tr=y
 CONFIG_PACKAGE_ddns-scripts=y
 CONFIG_PACKAGE_ddns-scripts-services=y
+
 CONFIG_PACKAGE_luci-app-https-dns-proxy=y
 CONFIG_PACKAGE_luci-i18n-https-dns-proxy-tr=y
 CONFIG_PACKAGE_https-dns-proxy=y
+
 CONFIG_PACKAGE_luci-app-adblock=y
 CONFIG_PACKAGE_luci-i18n-adblock-tr=y
 CONFIG_PACKAGE_adblock=y
+
 CONFIG_PACKAGE_luci-proto-wireguard=y
 CONFIG_PACKAGE_wireguard-tools=y
 CONFIG_PACKAGE_kmod-wireguard=y
+CONFIG_PACKAGE_openvpn-openssl=y
+CONFIG_PACKAGE_luci-app-openvpn=y
+CONFIG_PACKAGE_luci-i18n-openvpn-tr=y
+CONFIG_PACKAGE_kmod-tun=y
+CONFIG_PACKAGE_kmod-crypto-cbc=y
+CONFIG_PACKAGE_kmod-crypto-cts=y
+CONFIG_PACKAGE_relayd=y
+CONFIG_PACKAGE_luci-proto-relay=y
 
-# --- Yedek Internet (iPhone/Android USB Tethering + 4G Modem + mwan3 Failover) ---
+# --- Yedek Internet (iPhone/Android USB Tethering + 4G Modem + mwan3 Turkce) ---
 CONFIG_PACKAGE_luci-app-mwan3=y
 CONFIG_PACKAGE_luci-i18n-mwan3-tr=y
 CONFIG_PACKAGE_mwan3=y
@@ -91,18 +111,39 @@ CONFIG_PACKAGE_kmod-usb-net-ipheth=y
 CONFIG_PACKAGE_kmod-usb-net-rndis=y
 CONFIG_PACKAGE_kmod-usb-net-cdc-ncm=y
 CONFIG_PACKAGE_kmod-usb-net-cdc-ether=y
+CONFIG_PACKAGE_kmod-usb-net-cdc-mbim=y
 CONFIG_PACKAGE_kmod-usb-net-qmi-wwan=y
 CONFIG_PACKAGE_kmod-usb-serial-option=y
 CONFIG_PACKAGE_uqmi=y
+CONFIG_PACKAGE_umbim=y
 CONFIG_PACKAGE_usbmuxd=y
 CONFIG_PACKAGE_libimobiledevice-utils=y
 
-# --- USB 3.0 Depolama ve Dosya Sistemleri (NTFS / exFAT / EXT4 / FAT32) ---
+# --- LED Tetikleyiciler, USB 2.0/3.0 Depolama, Dosya Sistemleri ve Disk Uyku ---
+CONFIG_PACKAGE_kmod-ledtrig-netdev=y
+CONFIG_PACKAGE_kmod-ledtrig-timer=y
+CONFIG_PACKAGE_kmod-ledtrig-default-on=y
+CONFIG_PACKAGE_kmod-ledtrig-heartbeat=y
+CONFIG_PACKAGE_kmod-usb-ledtrig-usbport=y
+
 CONFIG_PACKAGE_block-mount=y
+CONFIG_PACKAGE_hd-idle=y
+CONFIG_PACKAGE_luci-app-hd-idle=y
+CONFIG_PACKAGE_luci-i18n-hd-idle-tr=y
+CONFIG_PACKAGE_usbutils=y
+CONFIG_PACKAGE_smartmontools=y
+CONFIG_PACKAGE_fdisk=y
+CONFIG_PACKAGE_lsblk=y
+CONFIG_PACKAGE_blkid=y
+CONFIG_PACKAGE_e2fsprogs=y
+CONFIG_PACKAGE_exfatprogs=y
+CONFIG_PACKAGE_dosfstools=y
+CONFIG_PACKAGE_ntfs3-mount=y
+
+CONFIG_PACKAGE_kmod-usb2=y
 CONFIG_PACKAGE_kmod-usb3=y
 CONFIG_PACKAGE_kmod-usb-xhci-hcd=y
 CONFIG_PACKAGE_kmod-usb-ohci=y
-CONFIG_PACKAGE_kmod-usb-ledtrig-usbport=y
 CONFIG_PACKAGE_kmod-usb-storage=y
 CONFIG_PACKAGE_kmod-usb-storage-uas=y
 CONFIG_PACKAGE_kmod-scsi-core=y
@@ -110,14 +151,11 @@ CONFIG_PACKAGE_kmod-fs-ext4=y
 CONFIG_PACKAGE_kmod-fs-exfat=y
 CONFIG_PACKAGE_kmod-fs-ntfs3=y
 CONFIG_PACKAGE_kmod-fs-vfat=y
-CONFIG_PACKAGE_ntfs3-mount=y
-CONFIG_PACKAGE_e2fsprogs=y
-CONFIG_PACKAGE_dosfstools=y
 CONFIG_PACKAGE_kmod-nls-cp437=y
 CONFIG_PACKAGE_kmod-nls-iso8859-1=y
 CONFIG_PACKAGE_kmod-nls-utf8=y
 
-# --- Samba (ksmbd), DLNA ve Torrent (Transmission) ---
+# --- Samba (ksmbd), MiniDLNA ve Torrent (Transmission) (Turkce) ---
 CONFIG_PACKAGE_kmod-fs-ksmbd=y
 CONFIG_PACKAGE_ksmbd-server=y
 CONFIG_PACKAGE_luci-app-ksmbd=y
